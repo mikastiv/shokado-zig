@@ -18,7 +18,7 @@ pub fn build(b: *std.Build) void {
         }),
     });
     shokado_lib.root_module.addCSourceFiles(.{ .root = shokado_dir, .files = shokado_src, .flags = flags });
-    shokado_lib.installHeadersDirectory(shokado_dir, "shokado", .{});
+    shokado_lib.installHeadersDirectory(shokado_dir, "", .{});
     addMacros(shokado_lib, optimize);
     b.installArtifact(shokado_lib);
 
@@ -32,7 +32,7 @@ pub fn build(b: *std.Build) void {
     });
     bento_lib.root_module.addCSourceFiles(.{ .root = bento_dir, .files = bento_src, .flags = flags });
     bento_lib.root_module.addIncludePath(shokado_dir);
-    bento_lib.installHeadersDirectory(bento_dir, "bento", .{});
+    bento_lib.installHeadersDirectory(bento_dir, "", .{});
     addMacros(bento_lib, optimize);
     b.installArtifact(bento_lib);
 
@@ -57,6 +57,16 @@ pub fn build(b: *std.Build) void {
         exe.root_module.linkLibrary(bento_lib);
         addMacros(exe, optimize);
         b.installArtifact(exe);
+
+        if (std.mem.eql(u8, name, "bto-c")) {
+            const bto_c = b.addRunArtifact(exe);
+            bto_c.addFileArg(shokado.path("std/std.bento"));
+            bto_c.addArg("-o");
+            const std_lib = bto_c.addOutputFileArg("std.sbc");
+            b.addNamedLazyPath("bento-std", std_lib.dirname());
+            const install_std = b.addInstallHeaderFile(std_lib, "std.sbc");
+            b.getInstallStep().dependOn(&install_std.step);
+        }
     }
 }
 
