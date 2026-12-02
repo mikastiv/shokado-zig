@@ -1,0 +1,16 @@
+.{
+    .name = .shokado,
+    .version = "0.1.0",
+    .fingerprint = 0xc6877b1c1749d300,
+    .minimum_zig_version = "0.17.1",
+    .dependencies = .{
+        .shokado = .{
+            .url = "git+https://github.com/shokado/shokado.git#65aabf7f37c043a3b4500499bd8a994268862ebc",
+            .hash = "N-V-__8AAA5yOgBhKBcq6k1twQc-zuBdPCSt6viTH6OCQjMe",
+        },
+    },
+    .paths = .{
+        "build.zig",
+        "build.zig.zon",
+    },
+}
