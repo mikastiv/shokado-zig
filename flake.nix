@@ -69,6 +69,7 @@
 
             postInstall = ''
               wrapProgram "$out/bin/bto-c" --add-flags "-i $out/include"
+              wrapProgram "$out/bin/bto-lsp" --add-flags "-i $out/include"
             '';
           };
         };
