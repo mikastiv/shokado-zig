@@ -68,7 +68,7 @@
             ];
 
             postInstall = ''
-              wrapProgram $out/bin/bto-c --add-flags "-i $out/include/std.sbc"
+              wrapProgram "$out/bin/bto-c" --add-flags "-i $out/include"
             '';
           };
         };
