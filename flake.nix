@@ -57,7 +57,7 @@
 
             zigReleaseMode = "safe";
 
-            depsHash = "sha256-q2SUKESp6sPyKgV1HxmJdFYocXyO6anuB9Td4fXIeGQ=";
+            depsHash = "sha256-yShNHu31+hJovgUmvJiESoFPmI+Yb/77uaYQ5ctHrp4=";
             strictDeps = true;
 
             buildInputs = runtimeLibs;
