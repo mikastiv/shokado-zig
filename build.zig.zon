@@ -5,8 +5,8 @@
     .minimum_zig_version = "0.17.1",
     .dependencies = .{
         .shokado = .{
-            .url = "git+https://github.com/shokado/shokado.git#a63d3a2586e8fbd76c4e5953e1e63a098e416fc6",
-            .hash = "N-V-__8AADjVPQCWMqkgdDPPneZI_Q8PfD-jHvOlFSbvFlT4",
+            .url = "git+https://github.com/shokado/shokado.git#27dbc97bd6d9e706c535166cb121ff4ed3b3088a",
+            .hash = "N-V-__8AAMs3PgASElSiwC6jTqAjyf6yAavJYQ6Z5X6uVNuW",
         },
     },
     .paths = .{
