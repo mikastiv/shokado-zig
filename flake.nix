@@ -46,7 +46,7 @@
 
           packages.default = zig.makePackage {
             pname = "shokado";
-            version = "0.1.0";
+            version = "0.1.1-alpha";
             src = pkgs.lib.fileset.toSource {
               root = ./.;
               fileset = pkgs.lib.fileset.unions [
@@ -57,7 +57,7 @@
 
             zigReleaseMode = "safe";
 
-            depsHash = "sha256-7ox4taN7xerDOrwR8jlJ8ZHyoBq5OYY8NvKI0wr9PBY=";
+            depsHash = "sha256-PrKOL+jHciUU/PqKYRmqxSJEKRcVjeNd/SGKhB/ofRQ=";
             strictDeps = true;
 
             buildInputs = runtimeLibs;

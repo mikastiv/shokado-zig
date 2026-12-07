@@ -50,7 +50,11 @@ pub fn build(b: *std.Build) void {
                 .link_libc = true,
             }),
         });
-        exe.root_module.addCSourceFiles(.{ .root = bin_dir, .files = &.{ file, "skd_host.c", "bto_host.c" }, .flags = flags });
+        const files: []const []const u8 = if (std.mem.startsWith(u8, file, "skd-"))
+            &.{ file, "skd_host.c" }
+        else
+            &.{ file, "skd_host.c", "bto_host.c" };
+        exe.root_module.addCSourceFiles(.{ .root = bin_dir, .files = files, .flags = flags });
         exe.root_module.addIncludePath(shokado_dir);
         exe.root_module.addIncludePath(bento_dir);
         exe.root_module.linkLibrary(shokado_lib);
@@ -153,6 +157,7 @@ const shokado_src: []const []const u8 = &.{
 const bento_src: []const []const u8 = &.{
     "bto_affine.c",
     "bto_build.c",
+    "bto_compile.c",
     "bto_eval.c",
     "bto_lex.c",
     "bto_parse.c",
