@@ -52,6 +52,7 @@
               fileset = pkgs.lib.fileset.unions [
                 ./build.zig
                 ./build.zig.zon
+                ./shokado.zon
               ];
             };
 
